@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小红书网红风格企业文化墙设计提示词生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #d4a574;
+      --primary-light: #e8c9b0;
+      --primary-dark: #b8885a;
+      --accent: #c9a97a;
+      --success: #daa996;
+      --warning: #f5e6d3;
+      --danger: #d4b5a0;
+      --bg-dark: #faf8f6;
+      --bg-card: #fcfbf9;
+      --bg-item: #fefdfb;
+      --text-primary: #3a3a3a;
+      --text-secondary: #8b7b75;
+      --border: rgba(212, 165, 116, 0.15);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "思源黑体", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #faf8f6 0%, #fefdfb 50%, #faf8f6 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 0 100px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    .header h1 {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #d4a574 0%, #c9a97a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .header .feature-badge {
+      display: inline-block;
+      background: rgba(212, 165, 116, 0.1);
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      color: #d4a574;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .input-section {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+
+    .input-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(212, 165, 116, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .input-wrap:hover {
+      border-color: rgba(212, 165, 116, 0.25);
+      box-shadow: 0 12px 32px rgba(212, 165, 116, 0.15);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-box,
+    .input-textarea {
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: rgba(250, 248, 246, 0.5);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus,
+    .input-textarea:focus {
+      outline: none;
+      border-color: rgba(212, 165, 116, 0.35);
+      background: rgba(254, 253, 251, 1);
+      box-shadow: 0 0 0 2px rgba(212, 165, 116, 0.1);
+    }
+
+    .input-textarea {
+      min-height: 120px;
+      resize: vertical;
+      max-height: 300px;
+      line-height: 1.6;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4a574 0%, #e8c9b0 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 165, 116, 0.4);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(212, 165, 116, 0.1);
+      color: #d4a574;
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 165, 116, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(58, 58, 58, 0.3);
+      border-top-color: #3a3a3a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #d4a574 0%, #c9a97a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-count {
+      background: rgba(212, 165, 116, 0.1);
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      color: #d4a574;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #d4a574, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-item:hover {
+      border-color: rgba(212, 165, 116, 0.25);
+      background: rgba(254, 253, 251, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 165, 116, 0.12);
+    }
+
+    .result-item:hover::before {
+      opacity: 1;
+    }
+
+    .result-number {
+      font-size: 11px;
+      font-weight: 800;
+      color: #d4a574;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 140px;
+      padding: 14px;
+      background: rgba(250, 248, 246, 0.3);
+      border-radius: 4px;
+      cursor: text;
+      user-select: text;
+      transition: all 0.3s;
+    }
+
+    .result-text:hover {
+      background: rgba(212, 165, 116, 0.05);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      justify-self: end;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-delete {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      background: rgba(212, 165, 116, 0.1);
+      color: #d4a574;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(212, 165, 116, 0.2);
+      border-color: rgba(212, 165, 116, 0.4);
+    }
+
+    .btn-copy.copied {
+      background: rgba(218, 169, 150, 0.2);
+      color: #daa996;
+      border-color: rgba(218, 169, 150, 0.4);
+    }
+
+    .btn-delete {
+      background: rgba(212, 181, 160, 0.1);
+      color: #d4b5a0;
+      border-color: rgba(212, 181, 160, 0.2);
+    }
+
+    .btn-delete:hover {
+      background: rgba(212, 181, 160, 0.2);
+      border-color: rgba(212, 181, 160, 0.4);
+    }
+
+    .batch-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-batch {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      background: rgba(212, 165, 116, 0.1);
+      color: #d4a574;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-batch:hover {
+      background: rgba(212, 165, 116, 0.2);
+      border-color: rgba(212, 165, 116, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(212, 165, 116, 0.15);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 165, 116, 0.25);
+      border-left: 3px solid #d4a574;
+      box-shadow: 0 8px 24px rgba(212, 165, 116, 0.15);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast.error {
+      border-left-color: #d4b5a0;
+      border-color: rgba(212, 181, 160, 0.25);
+    }
+
+    .toast.warning {
+      border-left-color: #f5e6d3;
+      border-color: rgba(245, 230, 211, 0.25);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+    }
+
+    .toast.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+
+    #copyBuffer {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <textarea id="copyBuffer"></textarea>
+
+  <div class="header">
+    <h1>小红书网红 · 企业文化墙设计提示词生成器</h1>
+    <p class="subtitle">融合社交媒体美学、打卡属性、高级感的时尚网红风格文化墙设计</p>
+    <div class="feature-badge">✓ 20组独特方案 | 网红级提示词 | 可完全施工</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrap">
+      <div class="input-group">
+        <div class="form-control">
+          <label class="form-label" for="industryInput">企业行业</label>
+          <input
+            id="industryInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：新消费品牌、网红餐饮、美妆、时尚、文创、咖啡厅"
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="form-label" for="themeInput">文化墙主题</label>
+          <input
+            id="themeInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：生活美学、潮流态度、品牌理念、时尚表达、打卡属性"
+            maxlength="100"
+          />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label class="form-label" for="contentInput">内文内容</label>
+        <textarea
+          id="contentInput"
+          class="input-textarea"
+          placeholder="输入文化墙内容（品牌理念、生活方式、潮流态度、产品美学、价值观等）"
+          maxlength="500"
+        ></textarea>
+        <div class="char-count">
+          <span id="charCount">0</span> / 500 字符
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="generateBtn" class="btn btn-primary" onclick="app.generate()">
+          <span>✨</span> 生成20组提示词
+        </button>
+        <button id="clearBtn" class="btn btn-secondary" onclick="app.clear()" style="display:none;">
+          清除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div id="resultWrap"></div>
+  </div>
+
+  <script>
+    // ===== 小红书网红风格企业文化墙设计配置（完整版） =====
+    const designConfigs = {
+      layoutStyles: [
+        "采用打卡属性的竖向分层布局，品牌名称与标识置于上方形成绝对视觉焦点与拍照重点，中层为核心生活美学与品牌理念的精致呈现，下层为产品呈现与价值观的完整展示，强调高级感与社交分享的完美融合",
+        "运用对称的高级平衡美学布局，左侧为品牌形象与视觉标识，右侧为产品特色与生活方式，中间通过精致分割强调高级感与设计理性的专业度",
+        "融合竖向线性引导的优雅高级布局，信息从上到下按品牌逻辑展现，营造清晰有序、高级精致的阅读与拍照体验",
+        "采用中心焦点的网红聚焦布局，品牌标识居中突出形成绝对视觉冲击与打卡吸引，周围内容精致环绕展开，形成完整的打卡体验",
+        "运用上重下轻的品牌权重布局，品牌理念与价值观位于上方形成视觉重心，具体产品与生活方式轻量呈现下方，强调品牌的核心价值",
+        "融合分块独立的高级模块化布局，内容分为独立精致区块，各块通过色彩与灯光系统关联统一，体现品牌的整体性与高级感",
+        "采用对角线的动感优雅布局，信息沿对角线流动展现，增加视觉流动感、动态感与高级美学的完整表现",
+        "运用环绕式的品牌聚焦布局，核心品牌理念为中心，相关内容精致环绕展开，形成完整的品牌生态与打卡生态",
+        "融合阶梯式的递进优雅布局，内容按阶梯逐步升展，象征品牌的不断升级、完善与持续创新的发展轨迹",
+        "采用网格式的精致秩序布局，所有元素按精确网格排列，体现品牌的设计理性、专业品质与高级审美",
+        "运用无限循环的永恒品牌布局，信息形成闭环结构，象征品牌的持续发展、生活方式的循环与持久的品牌生命力",
+        "融合对称打破的高级动感布局，基本对称但局部有意突破，强调品牌的创新个性、前卫态度与设计大胆",
+        "采用竖向强调的气质布局，竖向排列为主导方向，强调品牌的优雅气质、高级品味与年轻时尚特征",
+        "运用对开展示的高级平衡布局，左右两侧独立呈现品牌信息，形成视觉对话、对比与内容的完整传达",
+        "融合三段式的完整品牌布局，上中下三段清晰展现理念、产品、价值，体现品牌的完整体系与价值链",
+        "采用流线型的优雅高级布局，信息排列如流线般顺畅，强调品牌的流动美学、高级感与视觉的和谐",
+        "运用金字塔式的品牌权力布局，核心信息顶端占据视觉权力，逐层展开相关内容，强调信息的优先级与品牌地位",
+        "融合树形分枝的品牌生态布局，主干为品牌理念，分枝为产品、价值与生活方式，体现完整的品牌生态系统",
+        "采用扇形放射的品牌吸引布局，核心品牌向外放射展开，象征品牌的影响力、传播力与社交吸引",
+        "运用水流波浪的自然优雅布局，信息排列如波浪般流动起伏，展现品牌的柔和感、高级感与舒适美学"
+      ],
+
+      influencerElements: [
+        "运用高级感的极简几何设计，展现网红美学的理性、精致与视觉的完美平衡",
+        "采用打卡属性的视觉焦点强化，突出可拍照性、社交媒体分享力与传播价值",
+        "融合精致细节与高质感表现，展现品牌的品质追求、设计品味与高级美学的完整体现",
+        "运用色彩渐变的高级表现，展现时尚与高端品牌的视觉层次、色彩美感与复杂性",
+        "采用负空间的优雅设计，强调高级感、视觉呼吸感与克制美学的艺术性表现",
+        "融合生活方式的场景呈现，展现品牌理念与日常美学的结合、生活哲学的完整传达",
+        "运用光线与影子的氛围营造，创造网红拍照所需的完美光影、纵深感与拍照欲望",
+        "采用镜像与对称的完美表现，强调高级美学的理性、精致与视觉的黄金比例",
+        "融合手工感与设计感的混合，展现独特品牌的个性特征、审美品味与工艺价值",
+        "运用色块与线条的高级组合，展现现代与优雅、理性与感性的视觉融合",
+        "采用透明与半透明的层次表现，创造视觉深度、神秘感与高级的视觉玩味",
+        "融合数据与成长的可视化表现，展现品牌的发展轨迹、成就与持续创新",
+        "运用自然元素的高级融合，展现品牌与自然的和谐关系、生态理念与生活美学",
+        "采用质感对比的精致表现，展现不同材质的高级搭配、组合与视觉的丰富性",
+        "融合几何纹样的现代表现，展现品牌的设计感、时尚属性与当代美学特征",
+        "运用留白与布局的艺术平衡，强调高级感、视觉的克制美与优雅的表现",
+        "采用光晕与发光的网红效果，强调拍照的美感、传播力与社交属性的强化",
+        "融合符号与图标的现代表现，展现品牌识别、视觉记忆与高级的视觉系统",
+        "运用渐变与过渡的流畅表现，展现品牌的动态、生命力与持续演变的进化",
+        "采用质地与纹理的高级应用，展现产品的品质、触感与感官的多维体验"
+      ],
+
+      colorPalettes: [
+        "采用奶油色与香槟色的高级温暖搭配，融合高级灰点缀，展现柔和、高级与温暖的网红美学，营造时尚温馨的品牌氛围",
+        "以莫兰迪色系为主调，配合干玫瑰粉与奶油色，营造高级复古、温雅的时尚氛围与高级感",
+        "运用奶油白与蕨麦色的柔和自然搭配，强调清新、高级与自然的视觉特征，展现生活美学",
+        "采用香槟色与高级灰的精致专业搭配，展现优雅、现代与高级的完美融合与品质感",
+        "融合干玫瑰粉与奶油色的温暖搭配，营造温暖、浪漫、高级感与打卡属性的完整体现",
+        "运用莫兰迪高级色系的多层次复杂搭配，展现复杂、高级的色彩美感与艺术性表现",
+        "采用亮白与奶油色的清爽高级搭配，强调简洁、清新、高级与时尚的视觉品质",
+        "融合蕨麦色与奶油白的自然高级搭配，营造柔和、舒适、高级的空间感与生活感",
+        "运用高级灰与香槟色的沉着优雅搭配，展现专业、优雅、高级与理性的设计品质",
+        "采用莫兰迪紫与奶油色的神秘搭配，展现神秘、优雅、高级与设计感的完整表现",
+        "融合干玫瑰粉与高级灰的温冷搭配，平衡浪漫与理性、温暖与冷静的视觉表现",
+        "运用奶油白为主调，配合莫兰迪色点缀，营造清新、高级、精致的整体感与品质",
+        "采用香槟色系的多层次高级应用，展现奢华、精致、高级的品牌形象与气质",
+        "融合高级灰与干玫瑰粉的温冷搭配，平衡设计的理性与温度、专业与人文",
+        "运用蕨麦色与奶油色的暖色调高级搭配，营造温暖、舒适、高级的视觉感受",
+        "采用莫兰迪色系为基调，融合亮白高光，展现复杂、高级的色彩层次与艺术感",
+        "融合奶油色与高级灰的极简搭配，强调克制、高级、简洁的网红审美特征",
+        "运用品牌色的精准高级应用，展现品牌的视觉识别、高级形象与专业品质",
+        "采用多层次的高级色彩复杂组合，展现时尚品牌的色彩美感与当代审美",
+        "融合莫兰迪系统与奶油色族的和谐搭配，展现高级、时尚、精致的网红美学"
+      ],
+
+      materialsAndDesign: [
+        "使用微水泥与艺术涂料的高级搭配，展现质朴与精致、自然与设计的高级美学完整体现",
+        "采用长虹玻璃与精致框架，强调透明感、高级的设计品质与拍照的玻璃质感",
+        "运用亚克力发光板与品牌灯光，创造网红拍照的光影效果、发光感与打卡吸引",
+        "融合水磨石与高级金属框架，展现高级感与质感的对比、纹理美感与艺术性",
+        "采用拉丝金属与烤漆面板的现代搭配，展现现代、高级的设计语言与质感对比",
+        "运用丝绒布艺与精致框架，营造温暖、高级、柔软的空间质感与视觉触感",
+        "融合水波纹玻璃与光源的动态搭配，创造动态、高级的视觉效果与拍照属性",
+        "采用镜面不锈钢与艺术涂料，展现反射、高级的视觉延伸与精致的设计搭配",
+        "运用发光LED灯带与框架的现代搭配，突出品牌标识、高级感与网红拍照效果",
+        "融合混凝土质感与高级涂料，展现工业、优雅的融合与当代美学的体现",
+        "采用高反光镜面材料与隐藏光源，创造网红拍照的完美光影与高级感",
+        "运用环保涂料与可持续材料，体现品牌的社会责任、环保理念与品质承诺",
+        "融合多层复合材料的有机堆叠，创造视觉的丰富、质感的层次与高级美感",
+        "采用金属蚀刻与精细工艺加工，展现精致的设计工艺、品质感与细节美学",
+        "运用透明与半透明的混合应用，创造视觉的层次感、深度感与高级的视觉玩味",
+        "融合特殊纹理涂料与高级设计，体现品牌的独特美学、个性特征与时尚属性",
+        "采用防污高级涂料与易清洁工艺，确保长期的视觉美观、维护便利与品质保证",
+        "运用定制化设计材料与工艺，实现高度个性化、独特化的品牌表现与视觉识别",
+        "融合可拆装模块化系统，支持灵活更新、内容迭代与品牌的持续创新演进",
+        "采用高端复合材料与精工工艺，展现品牌的专业品质、设计品味与承诺"
+      ],
+
+      lightingDesigns: [
+        "采用柔和背光照明的高级应用，营造温暖舒适、高级精致的品牌氛围与拍照环境",
+        "运用精准聚焦灯光的强调设计，突出品牌标识、关键信息与视觉焦点的权力中心",
+        "融合LED发光条的精致勾勒，强调结构线条、品牌形态与高级感的完整体现",
+        "采用色温可调的智能照明系统，适应不同拍照场景、品牌展示与时段需求",
+        "运用隐藏式光源的现代设计，保持空间的简洁、高级感与当代审美的完美结合",
+        "融合反射光的巧妙应用，通过高级材料增强光感、视觉延伸与网红拍照效果",
+        "采用双层照明的纵深营造，创造网红拍照的完美光影、空间感与立体表现",
+        "运用防眩光照明的视觉保护，展现清晰内容、舒适视觉与高级品质的兼顾",
+        "融合暖色光强调温度感，营造高级与亲切、专业与温暖的氛围感完整体现",
+        "采用投影灯光的辅助效果，创造沉浸的品牌体验、动态展示与创意演绎",
+        "运用无影灯系统的均匀照明，确保细节清晰、品质呈现与视觉舒适度",
+        "融合霓虹灯管的网红效果，创造打卡必备的视觉吸引、色彩氛围与社交属性",
+        "采用分层照明的深度表现，创造高级的空间感、纵深感与视觉的多维冲击",
+        "运用色彩灯光的心理应用，用光线强化品牌的气质、理念与情感的传达",
+        "融合照度分布的精确控制，优化各区域的视觉效果、信息清晰与美观度",
+        "采用渐进照明的氛围营造，强化品牌的高级、优雅与上升的视觉感受",
+        "运用光与影的艺术对话，创造摄影般的完美光影、高级感与艺术性",
+        "融合时间变化照明的动态方案，适应不同时段的品牌展示、拍照与氛围需求",
+        "采用多角度照明的全方位展示，确保各视角的完整呈现、视觉均衡与品质",
+        "运用温度与亮度的协调平衡，强化品牌的温暖、高级与网红拍照的完美效果"
+      ],
+
+      typography: [
+        "品牌名称采用简洁优雅的现代字体，强调品牌的高级品味、专业感与视觉焦点的绝对突出",
+        "理念用精细易读的无衬线字体呈现，强调信息的清晰传达、高级感与理解的便捷",
+        "标题与正文字号比例为5:2，形成清晰的视觉层级、信息的优先级与品质感",
+        "采用精致的字间距调整，强调高级感的设计细节、阅读的舒适与视觉的品味",
+        "运用极少主义的文字排版，体现品牌的简洁、高级审美与网红的克制美学",
+        "融合留白充足的排版设计，营造品牌的优雅、高级感与视觉呼吸的完整体现",
+        "采用对齐线条的精确排版，突显品牌的秩序、专业与设计理性的美学表现",
+        "运用字重变化的优先级表现，用粗细对比强调重点、组织信息层级与视觉关系",
+        "融合高级色彩的文字应用，用颜色突出品牌的特色信息、视觉记忆与品牌认知",
+        "采用右对齐的创意排版，展现设计的大胆、创新与网红审美的前卫特征",
+        "运用斜体字的优雅表现，增加视觉的品味感、动感与设计的时尚特征",
+        "融合背景色块与文字的精致配合，提升视觉品质、信息可读性与视觉吸引",
+        "采用多级标题的清晰结构，组织信息的合理呈现、层级清晰与内容的逻辑",
+        "运用数据与百分比表示，展现品牌的成长、成就与数据驱动的商业价值",
+        "融合引用式排版，突出品牌理念、价值观与精准表达的哲学性思考",
+        "采用行距优化的舒适设计，约1.6倍字号，营造阅读享受与视觉的舒适",
+        "运用下划线与边框的精致强调，突出重要品牌信息、承诺与价值主张",
+        "融合不同字体的混合应用，展现品牌的层次感、个性特征与视觉的多维",
+        "采用充足留白的整体设计，确保视觉的舒适、高级感与信息的清晰度",
+        "运用统一字体系统的专业应用，展现品牌的一致性、品质感与设计的专业"
+      ]
+    };
+
+    // ===== 复制管理器 =====
+    const copyManager = {
+      async useClipboardAPI(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          console.warn('Clipboard API failed:', err);
+          return false;
+        }
+      },
+
+      useExecCommand(text) {
+        try {
+          const textarea = document.getElementById('copyBuffer');
+          textarea.value = text;
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          textarea.value = '';
+          return success;
+        } catch (err) {
+          console.warn('ExecCommand failed:', err);
+          return false;
+        }
+      },
+
+      showManualCopy(text) {
+        const textarea = document.getElementById('copyBuffer');
+        textarea.value = text;
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        
+        return true;
+      },
+
+      async copy(text) {
+        const apiSuccess = await this.useClipboardAPI(text);
+        if (apiSuccess) {
+          return { success: true, method: 'clipboard-api' };
+        }
+
+        const execSuccess = this.useExecCommand(text);
+        if (execSuccess) {
+          return { success: true, method: 'exec-command' };
+        }
+
+        this.showManualCopy(text);
+        return { success: false, method: 'manual', needsHelp: true };
+      }
+    };
+
+    // ===== 应用主程序 =====
+    const app = {
+      prompts: [],
+
+      validate() {
+        const industry = this.trim('industryInput');
+        const theme = this.trim('themeInput');
+        const content = this.trim('contentInput');
+
+        if (!industry) {
+          this.toast('请输入企业行业', 'error');
+          return false;
+        }
+        if (!theme) {
+          this.toast('请输入文化墙主题', 'error');
+          return false;
+        }
+        if (!content) {
+          this.toast('请输入内文内容', 'error');
+          return false;
+        }
+        return true;
+      },
+
+      generate() {
+        if (!this.validate()) return;
+
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+        setTimeout(() => {
+          const industry = this.trim('industryInput');
+          const theme = this.trim('themeInput');
+          const content = this.trim('contentInput');
+
+          this.prompts = this.buildPrompts(industry, theme, content);
+          this.render();
+
+          btn.disabled = false;
+          btn.innerHTML = '<span>✨</span> 生成20组提示词';
+          document.getElementById('clearBtn').style.display = 'inline-flex';
+
+          this.toast('✓ 已成功生成20组专业级提示词');
+        }, 400);
+      },
+
+      buildPrompts(industry, theme, content) {
+        const prompts = [];
+
+        for (let i = 0; i < 20; i++) {
+          const layout = designConfigs.layoutStyles[i % designConfigs.layoutStyles.length];
+          const elements = designConfigs.influencerElements[i % designConfigs.influencerElements.length];
+          const color = designConfigs.colorPalettes[i % designConfigs.colorPalettes.length];
+          const materials = designConfigs.materialsAndDesign[i % designConfigs.materialsAndDesign.length];
+          const lighting = designConfigs.lightingDesigns[i % designConfigs.lightingDesigns.length];
+          const typography = designConfigs.typography[i % designConfigs.typography.length];
+
+          const prompt = `${industry}品牌空间的核心视觉焦点与打卡中心，${theme}小红书网红风格企业文化墙设计，${layout}。网红元素与视觉表现：${elements}。整体高级色彩体系采用${color}。材质选择与设计应用：${materials}。灯光与氛围环境设计：${lighting}。文字排版与视觉层级：${typography}。内文内容为：${content}。整体设计强调社交媒体美学、打卡属性、高级感品味、年轻化表达、传播力完美融合。设计融合小红书网红审美与高级生活方式，展现品牌的独特品味、设计理念、生活哲学、美学追求与价值观，具备高度的拍照欲望、分享价值与社交传播力。方正规则的平面墙体，位于真实商业空间的核心视觉焦点（品牌概念店、网红餐厅打卡区、买手店、美学工作室、生活方式集合店、网红孵化机构等）。正视角平视拍摄，镜头与墙体保持垂直平行，整面文化墙完整展示在画面中央，比例端正自然。所有文字为清晰可读的中文简体，字迹清晰无乱码，内容真实有效符合品牌与网红文化语境。材质、色彩、灯光与版式高度统一协调，空间尺度与墙面比例协调合理，整体展现时尚高级、精致有序、有氛围感、有拍照欲望的专业网红品牌风格与打卡属性的完整承诺。文化墙正面完全展示。`;
+
+          prompts.push(prompt);
+        }
+
+        return prompts;
+      },
+
+      render() {
+        const wrap = document.getElementById('resultWrap');
+        wrap.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'result-header';
+        header.innerHTML = `
+          <div class="result-title">
+            生成结果
+            <span class="result-count">${this.prompts.length} 组提示词</span>
+          </div>
+        `;
+        wrap.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        this.prompts.forEach((prompt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.dataset.index = idx;
+
+          item.innerHTML = `
+            <div class="result-number">
+              提示词 ${idx + 1}
+            </div>
+            <div class="result-text">${this.escape(prompt)}</div>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="app.copySingle(${idx})">复制</button>
+              <button class="btn-delete" onclick="app.delete(${idx})">删除</button>
+            </div>
+          `;
+
+          grid.appendChild(item);
+        });
+
+        wrap.appendChild(grid);
+
+        const batch = document.createElement('div');
+        batch.className = 'batch-actions';
+        batch.innerHTML = `
+          <button class="btn-batch" onclick="app.copyAll()">复制全部20组</button>
+          <button class="btn-batch" onclick="app.exportTxt()">导出为文本</button>
+          <button class="btn-batch" onclick="app.clearResults()">清空结果</button>
+        `;
+        wrap.appendChild(batch);
+      },
+
+      async copySingle(idx) {
+        const btns = document.querySelectorAll('.btn-copy');
+        const btn = btns[idx];
+        btn.disabled = true;
+        
+        const result = await copyManager.copy(this.prompts[idx]);
+        
+        if (result.success) {
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          this.toast('✓ 复制成功');
+          
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '复制';
+            btn.disabled = false;
+          }, 2000);
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制', 'warning');
+          btn.innerHTML = '已选中';
+          btn.disabled = false;
+          
+          setTimeout(() => {
+            btn.innerHTML = '复制';
+          }, 3000);
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+          btn.disabled = false;
+        }
+      },
+
+      async copyAll() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}`).join('\n\n');
+        const result = await copyManager.copy(text);
+        
+        if (result.success) {
+          this.toast('✓ 已复制全部20组提示词');
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制全部', 'warning');
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+        }
+      },
+
+      exportTxt() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}\n`).join('\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `小红书网红风格文化墙提示词_${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.toast('✓ 文件已下载');
+      },
+
+      delete(idx) {
+        this.prompts.splice(idx, 1);
+        this.render();
+        this.toast('已删除该提示词');
+      },
+
+      clearResults() {
+        if (confirm('确认要清空所有结果吗？')) {
+          this.prompts = [];
+          document.getElementById('resultWrap').innerHTML = '';
+          this.toast('已清空所有结果');
+        }
+      },
+
+      clear() {
+        document.getElementById('industryInput').value = '';
+        document.getElementById('themeInput').value = '';
+        document.getElementById('contentInput').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('clearBtn').style.display = 'none';
+        this.prompts = [];
+        document.getElementById('resultWrap').innerHTML = '';
+      },
+
+      trim(id) {
+        return document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      },
+
+      escape(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      },
+
+      toast(msg, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => document.body.removeChild(toast), 300);
+        }, 3000);
+      }
+    };
+
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = e.target.value.length;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') app.generate();
+    });
+  </script>
+</body>
+</html>
